@@ -1,0 +1,15 @@
+cage
+chromium
+nodejs
+npm
+git
+curl
+ca-certificates
+bzip2
+lbzip2
+alsa-utils
+libasound2
+ffmpeg
+cifs-utils
+avahi-daemon
+wlr-randr

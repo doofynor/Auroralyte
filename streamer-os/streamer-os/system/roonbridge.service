@@ -1,0 +1,14 @@
+[Unit]
+Description=Roon Bridge
+After=network-online.target sound.target
+Wants=network-online.target
+ConditionPathExists=/opt/RoonBridge/start.sh
+
+[Service]
+Type=simple
+Environment=ROON_DATAROOT=/var/roon
+ExecStart=/opt/RoonBridge/start.sh
+Restart=on-failure
+RestartSec=5
+
+# Not enabled at boot: streamer-app starts whichever source is selected.

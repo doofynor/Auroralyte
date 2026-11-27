@@ -1,0 +1,17 @@
+[
+  { "id": "usb", "name": "USB DAC / USB amplifier", "type": "usb", "overlay": "none", "note": "Any USB Audio Class device. No boot config needed." },
+  { "id": "protodac", "name": "ProtoDAC TDA1387 x8 (I2S)", "type": "i2s", "overlay": "hifiberry-dac", "note": "Unverified overlay. If silent, try the rpi-dac entry below." },
+  { "id": "protodac-alt", "name": "ProtoDAC (alternative overlay)", "type": "i2s", "overlay": "rpi-dac", "note": "Fallback overlay for the ProtoDAC." },
+  { "id": "hifiberry-dac", "name": "HiFiBerry DAC / DAC+ Light / PCM5102A boards", "type": "i2s", "overlay": "hifiberry-dac" },
+  { "id": "hifiberry-dacplus", "name": "HiFiBerry DAC+ / DAC+ Pro", "type": "i2s", "overlay": "hifiberry-dacplus" },
+  { "id": "hifiberry-dacplushd", "name": "HiFiBerry DAC2 HD", "type": "i2s", "overlay": "hifiberry-dacplushd" },
+  { "id": "hifiberry-digi", "name": "HiFiBerry Digi / Digi+", "type": "i2s", "overlay": "hifiberry-digi" },
+  { "id": "iqaudio-dac", "name": "IQaudIO DAC", "type": "i2s", "overlay": "iqaudio-dac" },
+  { "id": "iqaudio-dacplus", "name": "IQaudIO DAC+ / DAC Pro", "type": "i2s", "overlay": "iqaudio-dacplus" },
+  { "id": "justboom-dac", "name": "JustBoom DAC", "type": "i2s", "overlay": "justboom-dac" },
+  { "id": "justboom-digi", "name": "JustBoom Digi", "type": "i2s", "overlay": "justboom-digi" },
+  { "id": "allo-boss", "name": "Allo Boss DAC", "type": "i2s", "overlay": "allo-boss-dac-pcm512x-audio" },
+  { "id": "allo-piano", "name": "Allo Piano DAC", "type": "i2s", "overlay": "allo-piano-dac-pcm512x-audio" },
+  { "id": "allo-digione", "name": "Allo DigiOne", "type": "i2s", "overlay": "allo-digione" },
+  { "id": "i-sabre-q2m", "name": "Audiophonics I-Sabre Q2M", "type": "i2s", "overlay": "i-sabre-q2m" }
+]

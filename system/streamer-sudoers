@@ -1,0 +1,1 @@
+streamer ALL=(root) NOPASSWD: /usr/bin/systemctl start roonbridge.service, /usr/bin/systemctl stop roonbridge.service, /usr/bin/systemctl start caldera-music.service, /usr/bin/systemctl stop caldera-music.service, /usr/bin/systemctl reboot, /usr/bin/systemctl poweroff, /opt/streamer/scripts/apply-dac.sh *
