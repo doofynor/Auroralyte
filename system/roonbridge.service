@@ -11,4 +11,4 @@ ExecStart=/opt/RoonBridge/start.sh
 Restart=on-failure
 RestartSec=5
 
-# Not enabled at boot: streamer-app starts whichever source is selected.
+# Not enabled at boot: auroralyte-app starts whichever source is selected.

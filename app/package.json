@@ -1,10 +1,10 @@
 {
-  "name": "streamer-app",
+  "name": "auroralyte-app",
   "version": "0.1.0",
   "private": true,
-  "description": "Touchscreen UI server, Roon extension and settings for Streamer OS",
+  "description": "Touchscreen UI server, Roon extension and settings for Auroralyte",
   "main": "server.js",
-  "scripts": { "start": "node server.js", "demo": "STREAMER_DEMO=1 STREAMER_DEV=1 STREAMER_DATA=./.data node server.js" },
+  "scripts": { "start": "node server.js", "demo": "AURORALYTE_DEMO=1 AURORALYTE_DEV=1 AURORALYTE_DATA=./.data node server.js" },
   "dependencies": {
     "express": "^4.19.2",
     "ws": "^8.17.0",

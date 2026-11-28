@@ -171,7 +171,7 @@
   $('#gear').onclick = async () => { panel.hidden = false; await refreshMeta(); fillZones(); };
   $('#closeSettings').onclick = () => { panel.hidden = true; };
   $('#rebootNow').onclick = () => api('/api/reboot', 'POST');
-  $('#selfUrl').textContent = location.host.replace(/^127\.0\.0\.1|^localhost/, 'streamer.local');
+  $('#selfUrl').textContent = location.host.replace(/^127\.0\.0\.1|^localhost/, 'auroralyte.local');
 
   async function refreshMeta() {
     META = await api('/api/meta');

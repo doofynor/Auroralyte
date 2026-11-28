@@ -1,5 +1,5 @@
 'use strict';
-// Demo source for developing the UI without Roon (STREAMER_DEMO=1).
+// Demo source for developing the UI without Roon (AURORALYTE_DEMO=1).
 const state = require('./state');
 const tracks = [
   { title: 'Blue in Green', artist: 'Miles Davis', album: 'Kind of Blue', length: 337, hue: 210 },

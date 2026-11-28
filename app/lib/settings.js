@@ -4,7 +4,7 @@ const path = require('path');
 const EventEmitter = require('events');
 const { FONTS } = require('./fonts');
 
-const DATA_DIR = process.env.STREAMER_DATA || '/var/lib/streamer';
+const DATA_DIR = process.env.AURORALYTE_DATA || '/var/lib/auroralyte';
 const FILE = path.join(DATA_DIR, 'settings.json');
 
 const defaults = {

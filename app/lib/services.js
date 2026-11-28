@@ -1,7 +1,7 @@
 'use strict';
 const { execFile } = require('child_process');
 const fs = require('fs');
-const DEV = !!process.env.STREAMER_DEV;
+const DEV = !!process.env.AURORALYTE_DEV;
 
 // source id -> systemd unit and install marker
 const SOURCES = {

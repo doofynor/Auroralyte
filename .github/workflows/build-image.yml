@@ -1,17 +1,39 @@
 name: Build image
 on:
   workflow_dispatch:
+    inputs:
+      release:
+        description: Also attach the image to a GitHub Release (easiest download, no zip wrapper)
+        type: boolean
+        default: true
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
-      - name: Install qemu for arm64 chroot
-        run: sudo apt-get update && sudo apt-get install -y qemu-user-static binfmt-support
+      - name: Set up qemu for the arm64 chroot
+        uses: docker/setup-qemu-action@v3
+        with:
+          platforms: arm64,arm
       - name: Build image with pi-gen
         run: ./build.sh
-      - uses: actions/upload-artifact@v4
+      - name: Tag name
+        id: tag
+        run: echo "name=build-$(date +%Y%m%d-%H%M)" >> "$GITHUB_OUTPUT"
+      - name: Publish release (image as a single .img.xz file)
+        if: ${{ inputs.release }}
+        uses: softprops/action-gh-release@v2
         with:
-          name: streamer-os-image
+          tag_name: ${{ steps.tag.outputs.name }}
+          name: Auroralyte ${{ steps.tag.outputs.name }}
+          prerelease: true
+          files: pi-gen/deploy/*.img.xz
+      - name: Also keep as a workflow artifact (downloads as a .zip containing the .img.xz)
+        uses: actions/upload-artifact@v4
+        with:
+          name: auroralyte-image
           path: pi-gen/deploy/*.img.xz
+          compression-level: 0

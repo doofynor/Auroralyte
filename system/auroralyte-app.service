@@ -1,17 +1,17 @@
 [Unit]
-Description=Streamer app (UI server, Roon extension, settings)
+Description=Auroralyte app (UI server, Roon extension, settings)
 After=network-online.target sound.target
 Wants=network-online.target
 
 [Service]
-User=streamer
-Group=streamer
+User=auroralyte
+Group=auroralyte
 SupplementaryGroups=audio video
-WorkingDirectory=/var/lib/streamer
+WorkingDirectory=/var/lib/auroralyte
 Environment=NODE_ENV=production
-Environment=STREAMER_DATA=/var/lib/streamer
+Environment=AURORALYTE_DATA=/var/lib/auroralyte
 Environment=PORT=8080
-ExecStart=/usr/bin/node /opt/streamer/app/server.js
+ExecStart=/usr/bin/node /opt/auroralyte/app/server.js
 Restart=always
 RestartSec=3
 

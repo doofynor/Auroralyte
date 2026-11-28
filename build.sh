@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds a flashable Streamer OS image with the official Raspberry Pi pi-gen tool.
+# Builds a flashable Auroralyte image with the official Raspberry Pi pi-gen tool.
 # Needs: Linux (x86-64 or arm64), Docker, git. Takes roughly 30-90 minutes.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -16,12 +16,12 @@ fi
 rm -f "$PIGEN_DIR/stage2/EXPORT_IMAGE" "$PIGEN_DIR/stage2/EXPORT_NOOBS"
 
 # Copy our stage + app + system files into pi-gen
-rm -rf "$PIGEN_DIR/stage-streamer"
-cp -r stage-streamer "$PIGEN_DIR/stage-streamer"
-mkdir -p "$PIGEN_DIR/stage-streamer/01-app/files"
-cp -r app "$PIGEN_DIR/stage-streamer/01-app/files/app"
-rm -rf "$PIGEN_DIR/stage-streamer/01-app/files/app/node_modules"
-cp -r system "$PIGEN_DIR/stage-streamer/01-app/files/system"
+rm -rf "$PIGEN_DIR/stage-auroralyte"
+cp -r stage-auroralyte "$PIGEN_DIR/stage-auroralyte"
+mkdir -p "$PIGEN_DIR/stage-auroralyte/01-app/files"
+cp -r app "$PIGEN_DIR/stage-auroralyte/01-app/files/app"
+rm -rf "$PIGEN_DIR/stage-auroralyte/01-app/files/app/node_modules"
+cp -r system "$PIGEN_DIR/stage-auroralyte/01-app/files/system"
 cp config "$PIGEN_DIR/config"
 
 cd "$PIGEN_DIR"

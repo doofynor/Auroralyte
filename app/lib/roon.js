@@ -1,6 +1,6 @@
 'use strict';
 // Roon extension: shows what the Roon zone is playing and sends transport commands.
-// Authorise "Streamer Display" once in Roon > Settings > Extensions.
+// Authorise "Auroralyte Display" once in Roon > Settings > Extensions.
 const RoonApi = require('node-roon-api');
 const RoonApiTransport = require('node-roon-api-transport');
 const RoonApiImage = require('node-roon-api-image');
@@ -15,10 +15,10 @@ const artCache = new Map();
 
 const svc = new RoonApiStatus(null);
 const roon = new RoonApi({
-  extension_id: 'no.streamer-os.display',
-  display_name: 'Streamer Display',
+  extension_id: 'no.auroralyte.display',
+  display_name: 'Auroralyte Display',
   display_version: '0.1.0',
-  publisher: 'Streamer OS',
+  publisher: 'Auroralyte',
   email: 'noreply@example.com',
   core_paired(c) {
     core = c; transport = c.services.RoonApiTransport; image = c.services.RoonApiImage;
@@ -57,7 +57,7 @@ function publish() {
   if (!core) {
     state.set({
       source: 'roon', connected: false, zone: '', status: 'stopped', title: '', artist: '', album: '', art: '',
-      message: 'Waiting for Roon Core. In Roon, open Settings › Extensions and enable “Streamer Display”.'
+      message: 'Waiting for Roon Core. In Roon, open Settings › Extensions and enable “Auroralyte Display”.'
     });
     return;
   }

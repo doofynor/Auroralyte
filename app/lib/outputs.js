@@ -3,7 +3,7 @@ const fs = require('fs');
 const dacs = require('./dacs.json');
 const settings = require('./settings');
 const { sudo } = require('./services');
-const DEV = !!process.env.STREAMER_DEV;
+const DEV = !!process.env.AURORALYTE_DEV;
 
 function cards() {
   try {
@@ -15,7 +15,7 @@ function cards() {
 async function apply(id) {
   const d = dacs.find(x => x.id === id);
   if (!d) throw new Error('Unknown output');
-  if (!DEV) await sudo('/opt/streamer/scripts/apply-dac.sh', d.overlay);
+  if (!DEV) await sudo('/opt/auroralyte/scripts/apply-dac.sh', d.overlay);
   settings.update({ output: { id } });
   return { needsReboot: true };
 }

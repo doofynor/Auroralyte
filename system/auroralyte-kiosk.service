@@ -1,12 +1,12 @@
 [Unit]
-Description=Streamer touchscreen (Cage + Chromium kiosk)
-After=systemd-user-sessions.service systemd-logind.service streamer-app.service
-Wants=systemd-logind.service streamer-app.service
+Description=Auroralyte touchscreen (Cage + Chromium kiosk)
+After=systemd-user-sessions.service systemd-logind.service auroralyte-app.service
+Wants=systemd-logind.service auroralyte-app.service
 Conflicts=getty@tty1.service
 ConditionPathExists=/dev/tty0
 
 [Service]
-User=streamer
+User=auroralyte
 PAMName=login
 TTYPath=/dev/tty1
 TTYReset=yes
@@ -26,7 +26,7 @@ ExecStart=/usr/bin/cage -s -- /usr/bin/chromium \
   --ozone-platform=wayland --touch-events=enabled \
   --disable-pinch --overscroll-history-navigation=0 \
   --check-for-update-interval=31536000 \
-  --user-data-dir=/var/lib/streamer/chromium \
+  --user-data-dir=/var/lib/auroralyte/chromium \
   http://127.0.0.1:8080/
 Restart=always
 RestartSec=3

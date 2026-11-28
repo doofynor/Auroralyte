@@ -7,14 +7,14 @@ CFG=/boot/firmware/config.txt
 if [ "$OVERLAY" != none ] && ! [[ "$OVERLAY" =~ ^[A-Za-z0-9_,=.-]+$ ]]; then
   echo "invalid overlay" >&2; exit 2
 fi
-[ -f "$CFG.streamer-backup" ] || cp "$CFG" "$CFG.streamer-backup"
-sed -i '/^# >>> streamer-dac/,/^# <<< streamer-dac/d' "$CFG"
+[ -f "$CFG.auroralyte-backup" ] || cp "$CFG" "$CFG.auroralyte-backup"
+sed -i '/^# >>> auroralyte-dac/,/^# <<< auroralyte-dac/d' "$CFG"
 if [ "$OVERLAY" != none ]; then
   {
-    echo "# >>> streamer-dac (managed by Streamer OS)"
+    echo "# >>> auroralyte-dac (managed by Auroralyte)"
     echo "[all]"
     echo "dtoverlay=$OVERLAY"
-    echo "# <<< streamer-dac"
+    echo "# <<< auroralyte-dac"
   } >> "$CFG"
 fi
 echo "ok: $OVERLAY"

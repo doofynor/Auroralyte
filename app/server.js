@@ -12,7 +12,7 @@ const outputs = require('./lib/outputs');
 const levels = require('./lib/levels');
 const { FONTS } = require('./lib/fonts');
 
-const DEMO = !!process.env.STREAMER_DEMO;
+const DEMO = !!process.env.AURORALYTE_DEMO;
 const PORT = Number(process.env.PORT || 8080);
 const BG_DIR = path.join(settings.DATA_DIR, 'backgrounds');
 const demo = DEMO ? require('./lib/demo') : null;
@@ -118,4 +118,4 @@ if (DEMO) {
   levels.sync(lv => broadcast({ type: 'levels', ...lv }));
   services.activate(settings.get().source).catch(e => console.error('activate failed:', e.message));
 }
-server.listen(PORT, () => console.log(`Streamer app on :${PORT}${DEMO ? ' (demo)' : ''}`));
+server.listen(PORT, () => console.log(`Auroralyte app on :${PORT}${DEMO ? ' (demo)' : ''}`));
