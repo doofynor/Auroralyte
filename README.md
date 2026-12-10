@@ -1,3 +1,9 @@
+<img width="1909" height="1064" alt="Settings 1" src="https://github.com/user-attachments/assets/adfd537a-aa7c-499f-9323-3a3e3272e58f" />
+<img width="1904" height="1064" alt="Settings2" src="https://github.com/user-attachments/assets/4e6a30de-ba5a-43e9-94d5-d9609b14720f" />
+<img width="1908" height="1067" alt="Settings3" src="https://github.com/user-attachments/assets/d9c83fb7-8b78-49ab-8d0e-771d6cd50a33" />
+<img width="1900" height="1063" alt="Settings4" src="https://github.com/user-attachments/assets/7cb31e12-8b99-4960-8f2a-1ffca765aac4" />
+<img width="950" height="490" alt="Player" src="https://github.com/user-attachments/assets/2bb46a4c-6d4d-4c9b-8f17-d6af86462d2b" />
+<img width="943" height="488" alt="Screensaver" src="https://github.com/user-attachments/assets/e43c3ddd-5a69-41c7-b291-7e69bf932bf3" />
 # Auroralyte
 
 A Raspberry Pi 4/5 touchscreen audio endpoint: **Roon Bridge** with a Now Playing display for the **official 7" Pi screen**
