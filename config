@@ -1,15 +1,16 @@
-# pi-gen configuration for Auroralyte (Raspberry Pi 4 / 5, 64-bit)
-IMG_NAME=auroralyte
-RELEASE=bookworm
-TARGET_HOSTNAME=auroralyte
-FIRST_USER_NAME=auroralyte
-FIRST_USER_PASS=auroralyte
-DISABLE_FIRST_BOOT_USER_RENAME=1
-ENABLE_SSH=1
-LOCALE_DEFAULT=en_GB.UTF-8
-KEYBOARD_KEYMAP=no
-KEYBOARD_LAYOUT="Norwegian"
-TIMEZONE_DEFAULT=Europe/Oslo
-# Only the Lite stages plus ours (no desktop stages)
-STAGE_LIST="stage0 stage1 stage2 stage-auroralyte"
-DEPLOY_COMPRESSION=xz
+[core]
+	repositoryformatversion = 0
+	filemode = false
+	bare = false
+	logallrefupdates = true
+	symlinks = false
+	ignorecase = true
+[remote "origin"]
+	url = https://github.com/doofynor/HiFiStreamer.git
+	fetch = +refs/heads/*:refs/remotes/origin/*
+[gui]
+	wmstate = normal
+	geometry = 893x435+130+130 175 196
+[branch "main"]
+	remote = origin
+	merge = refs/heads/main

@@ -1,0 +1,4 @@
+# Auroralyte: this is a touchscreen appliance, so ignore USB/Bluetooth mice entirely.
+# With no pointer device the compositor never draws a cursor. Touchscreens, tablets and keyboards are not affected.
+# To use a mouse again, delete this file and restart the display.
+ACTION=="add|change", SUBSYSTEM=="input", ENV{ID_INPUT_MOUSE}=="1", ENV{ID_INPUT_TOUCHSCREEN}!="1", ENV{ID_INPUT_TABLET}!="1", ENV{LIBINPUT_IGNORE_DEVICE}="1"

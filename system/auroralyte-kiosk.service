@@ -1,9 +1,10 @@
 [Unit]
 Description=Auroralyte touchscreen (Cage + Chromium kiosk)
-After=systemd-user-sessions.service systemd-logind.service auroralyte-app.service
+After=systemd-user-sessions.service systemd-logind.service auroralyte-app.service plymouth-quit.service plymouth-quit-wait.service
 Wants=systemd-logind.service auroralyte-app.service
 Conflicts=getty@tty1.service
 ConditionPathExists=/dev/tty0
+StartLimitIntervalSec=0
 
 [Service]
 User=auroralyte
@@ -19,15 +20,14 @@ UtmpIdentifier=tty1
 UtmpMode=user
 Environment=XDG_RUNTIME_DIR=/run/user/1000
 Environment=WLR_LIBINPUT_NO_DEVICES=1
-TimeoutStartSec=90
-ExecStartPre=/bin/sh -c 'until curl -fs http://127.0.0.1:8080/api/state >/dev/null; do sleep 1; done'
-ExecStart=/usr/bin/cage -s -- /usr/bin/chromium \
-  --kiosk --noerrdialogs --disable-infobars --no-first-run \
-  --ozone-platform=wayland --touch-events=enabled \
-  --disable-pinch --overscroll-history-navigation=0 \
-  --check-for-update-interval=31536000 \
-  --user-data-dir=/var/lib/auroralyte/chromium \
-  http://127.0.0.1:8080/
+Environment=XCURSOR_THEME=default
+Environment=XCURSOR_SIZE=24
+Environment=XCURSOR_PATH=/usr/share/auroralyte/icons:/usr/share/icons
+Environment=WLR_NO_HARDWARE_CURSORS=1
+TimeoutStartSec=120
+ExecStartPre=/bin/sh -c 'for i in $(seq 1 30); do curl -fs http://127.0.0.1:8080/api/state >/dev/null && exit 0; sleep 1; done; exit 0'
+# no -s: switching to other virtual terminals is disabled
+ExecStart=/usr/bin/cage -- /opt/auroralyte/scripts/kiosk-session.sh
 Restart=always
 RestartSec=3
 

@@ -13,7 +13,7 @@ let zones = {};
 let currentId = null;
 const artCache = new Map();
 
-const svc = new RoonApiStatus(null);
+let svc = null;
 const roon = new RoonApi({
   extension_id: 'no.auroralyte.display',
   display_name: 'Auroralyte Display',
@@ -31,6 +31,7 @@ const roon = new RoonApi({
     publish();
   }
 });
+svc = new RoonApiStatus(roon);   // needs the RoonApi instance
 
 function active() { return settings.get().source === 'roon'; }
 
@@ -52,7 +53,7 @@ function pickZone() {
 }
 
 function publish() {
-  if (!active()) return;
+  if (!active() || state.airplayActive) return;   // AirPlay is playing: leave the screen to it
   const z = pickZone();
   if (!core) {
     state.set({
@@ -135,4 +136,4 @@ function start() {
   publish();
 }
 
-module.exports = { start, control, getArt, zoneNames };
+module.exports = { start, control, getArt, zoneNames, republish: publish };

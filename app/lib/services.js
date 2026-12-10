@@ -31,4 +31,5 @@ async function status() {
   return out;
 }
 const reboot = () => DEV ? Promise.resolve() : sudo('systemctl', 'reboot');
-module.exports = { activate, status, reboot, sudo, SOURCES };
+const poweroff = () => DEV ? Promise.resolve() : sudo('systemctl', 'poweroff');
+module.exports = { activate, status, reboot, poweroff, sudo, isActive, SOURCES };

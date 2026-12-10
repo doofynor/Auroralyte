@@ -9,7 +9,10 @@ bzip2
 lbzip2
 alsa-utils
 libasound2
-ffmpeg
-cifs-utils
 avahi-daemon
 wlr-randr
+build-essential
+libasound2-dev
+patch
+network-manager
+plymouth

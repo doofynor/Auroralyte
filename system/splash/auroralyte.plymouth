@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Auroralyte
+Description=Auroralyte boot splash
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/auroralyte
+ScriptFile=/usr/share/plymouth/themes/auroralyte/auroralyte.script

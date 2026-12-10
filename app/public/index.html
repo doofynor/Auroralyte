@@ -2,26 +2,26 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=800, initial-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Auroralyte</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="logo.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-meters="inline">
+<div id="stage">
+<div id="boot"><img src="logo.png" alt="Auroralyte"></div>
 <div id="bg"></div><div id="bgdim"></div>
 
 <main id="player">
   <section class="left">
     <div id="artbox"><img id="artimg" alt=""><div id="artfallback"></div></div>
-    <div class="prog">
-      <div id="bar"><div id="barfill"></div></div>
-      <div class="times"><span id="tpos">0:00</span><span id="tlen">0:00</span></div>
-    </div>
   </section>
   <section class="right">
     <header>
-      <div id="sourceline"></div>
+      <div class="hl"><div id="sourceline"></div><div id="streamline"></div></div>
       <button id="gear" class="ghost" aria-label="Settings">
-        <svg viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm8.2 5.1-.2-1.2 1.7-1.3-1.7-3-2 .8a7 7 0 0 0-1-.6l-.3-2.1h-3.4l-.3 2.1c-.4.2-.7.4-1 .6l-2-.8-1.7 3L7.9 12.4l-.1 1.2.1 1.2-1.7 1.3 1.7 3 2-.8c.3.2.7.4 1 .6l.3 2.1h3.4l.3-2.1c.4-.2.7-.4 1-.6l2 .8 1.7-3-1.7-1.3Z" transform="translate(-2 -1) scale(.95)"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
       </button>
     </header>
     <div class="meta">
@@ -30,43 +30,75 @@
       <p id="album"></p>
       <p id="message"></p>
     </div>
+    <div id="setup" hidden>
+      <h2>Welcome to Auroralyte</h2>
+      <p id="setupNet"></p>
+      <div class="setupRow">
+        <div id="setupQr" aria-label="QR code for the settings page"></div>
+        <ol>
+          <li>Open <b id="setupUrl"></b> on your phone (scan the code) to change settings from a browser.</li>
+          <li>In Roon open <b>Settings › Extensions</b> and enable <b>Auroralyte Display</b>.</li>
+          <li>In Roon open <b>Settings › Audio</b> and enable this player’s output.</li>
+        </ol>
+      </div>
+    </div>
     <div id="metersInline"><canvas id="meters"></canvas></div>
     <nav class="transport">
       <button id="prev" class="ghost" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M6 5h2.5v14H6zM20 5v14L9.5 12z"/></svg></button>
       <button id="play" aria-label="Play or pause"><svg id="iplay" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg id="ipause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
       <button id="next" class="ghost" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M15.5 5H18v14h-2.5zM4 5l10.5 7L4 19z"/></svg></button>
     </nav>
+    <div class="prog">
+      <div id="bar"><div id="barfill"></div></div>
+      <div class="times"><span id="tpos">0:00</span><span id="tlen">0:00</span></div>
+    </div>
   </section>
 </main>
 
 <div id="saver" hidden>
-  <div id="saverInner"><div id="clock"></div><div id="date"></div><div id="strack"></div></div>
+  <div id="saverInner">
+    <div id="clock"></div><canvas id="dotclock" hidden></canvas><div id="date"></div>
+    <div id="weather"></div>
+    <div id="strack"></div>
+  </div>
 </div>
 
 <aside id="settings" hidden>
   <div class="sethead"><h2>Settings</h2><button id="closeSettings">Done</button></div>
+  <div class="tabs" id="tabs">
+    <button data-tab="source" class="on">Source</button><button data-tab="look">Look</button><button data-tab="meters">Meters</button>
+    <button data-tab="saver">Screensaver</button><button data-tab="weather">Weather</button><button data-tab="display">Display</button><button data-tab="network">Network</button><button data-tab="system">System</button>
+  </div>
   <div class="setbody">
-    <div id="banner" hidden><span id="bannerText"></span><button id="rebootNow">Restart now</button></div>
+    <div id="banner" hidden><span id="bannerText"></span><span class="bb"><button id="bannerKeep">Keep</button><button id="rebootNow">Restart now</button></span></div>
 
-    <fieldset><legend>Source</legend>
+    <section class="tab" data-tab="source">
+      <h3>Source</h3>
       <div class="seg" id="sourceSeg"></div>
       <label class="row"><span>Roon zone</span><select id="zoneSel" data-s="roon.zone"><option value="">Automatic</option></select></label>
-    </fieldset>
-
-    <fieldset><legend>Audio output</legend>
-      <label class="row"><span>DAC</span><select id="outSel"></select></label>
+      <h3>Audio output</h3>
+      <label class="row"><span>DAC (I2S overlay or USB)</span><select id="outSel"></select></label>
       <p class="hint" id="outHint"></p>
-    </fieldset>
+      <h3>AirPlay 2</h3>
+      <p class="hint" id="apHint"></p>
+      <label class="row"><span>AirPlay plays through</span><select id="apSel"></select></label>
+      <label class="row"><span>Volume</span><select id="apVol"><option value="fixed">Fixed: phone slider ignored (bit-perfect)</option><option value="phone">Follows the phone slider</option></select></label>
+      <p class="hint">Apps such as Qobuz, Apple Music and Spotify on your iPhone or Mac can AirPlay to “Auroralyte”. AirPlay is limited to 16-bit / 44.1 kHz. While it plays, Roon steps aside and comes back afterwards.</p>
+      <p class="hint">Bit-perfect playback: in Roon, set this player’s output to your DAC directly. DSD and high sample rates then go straight to the DAC with nothing in between. Level meters need the other path, see the Meters tab.</p>
+    </section>
 
-    <fieldset><legend>Look</legend>
+    <section class="tab" data-tab="look" hidden>
+      <h3>Look</h3>
+      <label class="row"><span>Theme</span><select id="presetSel"></select></label>
+      <p class="hint">Themes use the colours of the Auroralyte logo. Changing any colour below switches the theme to “Custom”.</p>
       <label class="row"><span>Font</span><select id="fontSel" data-s="theme.font"></select></label>
+      <label class="row"><span>Text boldness</span><input type="range" min="300" max="800" step="100" data-s="theme.weight"></label>
+      <p class="hint" id="weightVal"></p>
       <label class="row"><span>Accent colour</span><input type="color" data-s="theme.accent"></label>
+      <label class="row"><span>Second accent colour</span><input type="color" data-s="theme.accent2"></label>
       <label class="row"><span>Text colour</span><input type="color" data-s="theme.text"></label>
       <label class="row"><span>Background</span>
-        <select data-s="theme.bgMode">
-          <option value="gradient">Gradient</option><option value="solid">Solid colour</option>
-          <option value="art">Blurred album art</option><option value="image">Picture</option>
-        </select></label>
+        <select data-s="theme.bgMode"><option value="gradient">Gradient</option><option value="solid">Solid colour</option><option value="art">Blurred album art</option><option value="image">Picture</option></select></label>
       <label class="row"><span>Background colour 1</span><input type="color" data-s="theme.bg1"></label>
       <label class="row"><span>Background colour 2</span><input type="color" data-s="theme.bg2"></label>
       <label class="row"><span>Picture</span><select id="bgSel" data-s="theme.bgImage"><option value="">None</option></select></label>
@@ -74,31 +106,130 @@
       <label class="row"><span>Art blur</span><input type="range" min="0" max="80" step="5" data-s="theme.blur"></label>
       <p class="hint">To add pictures, open <b id="selfUrl"></b> on a phone or computer and use Upload.</p>
       <label class="row"><span>Upload picture</span><input type="file" id="bgFile" accept="image/jpeg,image/png,image/webp"></label>
-    </fieldset>
+    </section>
 
-    <fieldset><legend>Level meters</legend>
+    <section class="tab" data-tab="meters" hidden>
+      <h3>Level meters</h3>
+      <p class="hint"><b>Experimental.</b> The metered path runs the music through a software loopback and can interrupt playback. For critical listening keep it off and play straight to your DAC.</p>
       <label class="row"><span>Show meters</span><input type="checkbox" data-s="meters.enabled"></label>
       <label class="row"><span>Style</span><select id="meterSel" data-s="meters.style"></select></label>
-      <label class="row"><span>Placement</span>
-        <select data-s="meters.view"><option value="inline">Beside the title</option><option value="art">Instead of album art</option></select></label>
-      <p class="hint">Meters need the audio tap. See the README, “Level meters”.</p>
-    </fieldset>
+      <label class="row"><span>Placement</span><select data-s="meters.view"><option value="inline">Beside the title</option><option value="art">Instead of album art</option></select></label>
+      <label class="row"><span>Sensitivity (both channels)</span><input type="range" min="-24" max="24" step="1" data-s="meters.sensitivity"></label>
+      <p class="hint" id="sensVal"></p>
+      <h3>Audio tap</h3>
+      <label class="row"><span>Play through the tap to</span><select id="tapSel"></select></label>
+      <p class="hint" id="tapHint"></p>
+      <p class="hint">Switching the meters on adds a “Loopback” output to Roon; switching them off removes it again. Left and right are measured separately. PCM up to 192 kHz only; DSD and higher rates need the direct path, which cannot be metered. When you switch the meters off, set the player back to your DAC in Roon first.</p>
+    </section>
 
-    <fieldset><legend>Screensaver</legend>
+    <section class="tab" data-tab="saver" hidden>
+      <h3>Screensaver</h3>
       <label class="row"><span>Use screensaver</span><input type="checkbox" data-s="screensaver.enabled"></label>
-      <label class="row"><span>Start after (minutes)</span><input type="number" min="1" max="120" data-s="screensaver.timeoutMin"></label>
+      <label class="row"><span>Start after (minutes)</span><input type="number" min="1" max="120" data-s="screensaver.timeoutMin" data-osk="num"></label>
+      <label class="row"><span>Also run while music plays</span><input type="checkbox" data-s="screensaver.whilePlaying"></label>
       <label class="row"><span>24-hour clock</span><input type="checkbox" data-s="screensaver.hour24"></label>
       <label class="row"><span>Show seconds</span><input type="checkbox" data-s="screensaver.showSeconds"></label>
       <label class="row"><span>Show date</span><input type="checkbox" data-s="screensaver.showDate"></label>
       <label class="row"><span>Show current track</span><input type="checkbox" data-s="screensaver.showTrack"></label>
+      <label class="row"><span>Show weather</span><input type="checkbox" data-s="weather.enabled"></label>
+      <label class="row"><span>Show 3-day forecast</span><input type="checkbox" data-s="weather.forecast"></label>
       <label class="row"><span>Date language</span>
         <select data-s="screensaver.locale"><option value="nb-NO">Norsk</option><option value="en-GB">English (UK)</option><option value="en-US">English (US)</option><option value="sv-SE">Svenska</option><option value="da-DK">Dansk</option><option value="de-DE">Deutsch</option></select></label>
+      <label class="row"><span>Clock style</span><select data-s="screensaver.clockStyle"><option value="digital">Large digits</option><option value="dotmatrix">Dot matrix</option></select></label>
+      <label class="row"><span>Dot shape (dot matrix)</span><select data-s="screensaver.dotShape"><option value="round">Round</option><option value="square">Square</option></select></label>
+      <label class="row"><span>Space above the clock</span><input type="range" min="0" max="200" step="5" data-s="screensaver.topSpace"></label>
+      <label class="row"><span>Clock size</span><input type="range" min="0.4" max="2.5" step="0.05" data-s="screensaver.clockScale"></label>
+      <label class="row"><span>Date size</span><input type="range" min="0.4" max="2.5" step="0.05" data-s="screensaver.dateScale"></label>
+      <label class="row"><span>Weather and track size</span><input type="range" min="0.4" max="2.5" step="0.05" data-s="screensaver.extraScale"></label>
+      <label class="row"><span>Clock colour</span><input type="color" data-s="screensaver.clockColor"></label>
+      <label class="row"><span>Clock colour 2 (the clock fades from colour 1 to colour 2)</span><input type="color" data-s="screensaver.clockColor2"></label>
+      <label class="row"><span>Date and other text colour</span><input type="color" data-s="screensaver.textColor"></label>
       <label class="row"><span>Screen brightness while idle</span><input type="range" min="0.05" max="1" step="0.05" data-s="screensaver.dim"></label>
-    </fieldset>
+      <div class="row"><span>Preview (touch to close)</span><button id="previewSaver" class="act">Preview</button></div>
+    </section>
+
+    <section class="tab" data-tab="weather" hidden>
+      <h3>Weather on the screensaver</h3>
+      <label class="row"><span>Show weather</span><input type="checkbox" data-s="weather.enabled"></label>
+      <label class="row"><span>Show 3-day forecast</span><input type="checkbox" data-s="weather.forecast"></label>
+      <label class="row"><span>Animate the weather icons</span><input type="checkbox" data-s="weather.animate"></label>
+      <label class="row"><span>Units</span><select data-s="weather.units"><option value="metric">°C</option><option value="imperial">°F</option></select></label>
+      <p class="hint">Location: <b id="wxName">not set</b></p>
+      <div class="row"><input type="text" id="wxQuery" placeholder="Search for a town or city" data-osk="text" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="wxSearch" class="act">Search</button></div>
+      <div id="wxResults" class="list"></div>
+      <p class="hint">Weather data by Open-Meteo.com. The Pi needs internet access.</p>
+    </section>
+
+    <section class="tab" data-tab="display" hidden>
+      <h3>Screen</h3>
+      <label class="row"><span>Resolution</span><select id="resSel"></select></label>
+      <div class="row" id="customRow" hidden>
+        <span>Custom</span>
+        <span class="inline"><input type="text" id="cw" inputmode="numeric" placeholder="Width" data-osk="num"> × <input type="text" id="ch" inputmode="numeric" placeholder="Height" data-osk="num"> @ <input type="text" id="chz" inputmode="decimal" placeholder="Hz" data-osk="num"><button id="customApply" class="act">Apply</button></span>
+      </div>
+      <label class="row"><span>Interface size</span><input type="range" min="0.5" max="2.5" step="0.05" data-s="display.uiScale"></label>
+      <p class="hint" id="dispHint"></p>
+      <p class="hint">The interface scales to fit any resolution. If the display doesn’t support a mode, the old one returns automatically after 15 seconds. The official 7-inch display only runs 800×480; use Interface size to scale it.</p>
+    </section>
+
+    <section class="tab" data-tab="network" hidden>
+      <h3>Wi-Fi</h3>
+      <p class="hint" id="netStatus">Checking…</p>
+      <label class="row"><span>Country</span><select id="ccSel"><option>NO</option><option>SE</option><option>DK</option><option>FI</option><option>DE</option><option>GB</option><option>NL</option><option>FR</option><option>US</option></select></label>
+      <div class="row"><span>Networks</span><button id="wifiScan" class="act">Scan</button></div>
+      <div id="wifiList" class="list"></div>
+      <div id="wifiPw" class="row" hidden><span id="wifiPwName"></span><span class="inline"><input type="password" id="wifiPsk" placeholder="Password" data-osk="text" autocomplete="off"><button id="wifiGo" class="act">Connect</button></span></div>
+
+      <h3>IP address</h3>
+      <label class="row"><span>Connection</span><select id="ipConn"></select></label>
+      <p class="hint" id="ipCurrent"></p>
+      <label class="row"><span>Address mode</span><select id="ipMode"><option value="auto">Automatic (DHCP)</option><option value="manual">Static</option></select></label>
+      <div id="ipManual" hidden>
+        <label class="row"><span>IP address</span><input type="text" id="ipAddr" inputmode="decimal" placeholder="192.168.1.60" data-osk="num" autocomplete="off"></label>
+        <label class="row"><span>Prefix (24 = 255.255.255.0)</span><input type="text" id="ipPrefix" inputmode="numeric" placeholder="24" data-osk="num" autocomplete="off"></label>
+        <label class="row"><span>Gateway (router)</span><input type="text" id="ipGw" inputmode="decimal" placeholder="192.168.1.1" data-osk="num" autocomplete="off"></label>
+        <label class="row"><span>DNS servers</span><input type="text" id="ipDns" placeholder="1.1.1.1,8.8.8.8" data-osk="text" autocomplete="off"></label>
+      </div>
+      <div class="row"><span id="ipMsg" class="hint"></span><button id="ipApply" class="act">Apply</button></div>
+      <p class="hint">Applying a static address can disconnect this page. If you don’t press Keep within 90 seconds, the Pi goes back to automatic so you can’t lock yourself out.</p>
+    </section>
+
+    <section class="tab" data-tab="system" hidden>
+      <h3>System</h3>
+      <div class="row"><span>Restart the Pi</span><button id="btnReboot" class="act">Restart</button></div>
+      <div class="row"><span>Shut down the Pi</span><button id="btnPoweroff" class="act">Shut down</button></div>
+      <p class="hint" id="sysMsg">After shutting down, unplug and replug the power to start it again.</p>
+      <h3>About this device</h3>
+      <p class="hint" id="aboutInfo">…</p>
+      <h3>Software update</h3>
+      <p class="hint" id="updStatus">…</p>
+      <div class="row"><span>Updates come from (GitHub repository)</span><input type="text" data-s="update.repo" data-osk="text" placeholder="owner/repository" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+      <label class="row"><span>Check for updates automatically</span><input type="checkbox" data-s="update.autoCheck"></label>
+      <div class="row"><span id="updMsg" class="hint"></span><span class="inline"><button id="updCheck" class="act">Check now</button><button id="updInstall" class="act" hidden>Install update</button></span></div>
+      <p class="hint" id="updLast"></p>
+      <div class="row"><span>GitHub access token (only for a private repository)</span><span class="inline"><input type="password" id="updToken" data-osk="text" autocomplete="off"><button id="updTokenSave" class="act">Save</button><button id="updTokenClear" class="act">Remove</button></span></div>
+      <p class="hint">An update is downloaded from your releases, checked against its checksum, and installed with a backup. If the new version does not start properly, the previous one is restored automatically. The over-the-air update never changes the boot files or compiles anything.</p>
+      <h3>Boot logo</h3>
+      <div class="row"><span>Show the Auroralyte logo while the Pi starts</span><input type="checkbox" id="splashToggle"></div>
+      <p class="hint" id="splashHint"></p>
+      <h3>Remote login</h3>
+      <div class="row"><span>SSH (remote login from a computer)</span><input type="checkbox" id="sshToggle"></div>
+      <h3>Password</h3>
+      <p class="hint">The password for SSH. Please change it from the default.</p>
+      <label class="row"><span>New password</span><input type="password" id="pw1" data-osk="text" autocomplete="new-password"></label>
+      <label class="row"><span>Repeat password</span><input type="password" id="pw2" data-osk="text" autocomplete="new-password"></label>
+      <div class="row"><span id="pwMsg" class="hint"></span><button id="pwApply" class="act">Change password</button></div>
+    </section>
   </div>
 </aside>
 
+<div id="osk" hidden></div>
+</div>
+<script src="vendor/qrcode.js"></script>
+<script src="themes.js"></script>
+<script src="dotmatrix.js"></script>
 <script src="meters.js"></script>
+<script src="icons.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

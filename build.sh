@@ -24,6 +24,9 @@ rm -rf "$PIGEN_DIR/stage-auroralyte/01-app/files/app/node_modules"
 cp -r system "$PIGEN_DIR/stage-auroralyte/01-app/files/system"
 cp config "$PIGEN_DIR/config"
 
+# Git on Windows does not keep the executable bit, so set it here (pi-gen skips non-executable stage scripts)
+chmod +x "$PIGEN_DIR"/stage-auroralyte/prerun.sh "$PIGEN_DIR"/stage-auroralyte/*/*-run.sh "$PIGEN_DIR"/stage-auroralyte/01-app/files/system/scripts/*.sh
+
 cd "$PIGEN_DIR"
 ./build-docker.sh
 echo

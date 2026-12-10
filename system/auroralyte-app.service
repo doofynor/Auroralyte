@@ -1,9 +1,13 @@
 [Unit]
 Description=Auroralyte app (UI server, Roon extension, settings)
+StartLimitIntervalSec=0
 After=network-online.target sound.target
 Wants=network-online.target
 
 [Service]
+Type=simple
+NotifyAccess=all
+WatchdogSec=45
 User=auroralyte
 Group=auroralyte
 SupplementaryGroups=audio video
@@ -13,7 +17,7 @@ Environment=AURORALYTE_DATA=/var/lib/auroralyte
 Environment=PORT=8080
 ExecStart=/usr/bin/node /opt/auroralyte/app/server.js
 Restart=always
-RestartSec=3
+RestartSec=2
 
 [Install]
 WantedBy=multi-user.target

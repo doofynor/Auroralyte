@@ -1,0 +1,21 @@
+[Unit]
+Description=Auroralyte AirPlay 2 receiver (Shairport Sync)
+After=network-online.target sound.target avahi-daemon.service nqptp.service
+Wants=network-online.target nqptp.service
+ConditionPathExists=/etc/auroralyte/airplay.env
+ConditionPathExists=/usr/local/bin/shairport-sync
+StartLimitIntervalSec=0
+
+[Service]
+User=auroralyte
+SupplementaryGroups=audio
+EnvironmentFile=/etc/auroralyte/airplay.env
+RuntimeDirectory=auroralyte-airplay
+RuntimeDirectoryMode=0755
+ExecStart=/usr/local/bin/shairport-sync -c /etc/auroralyte/shairport-sync.conf
+Restart=always
+RestartSec=3
+Nice=-5
+
+[Install]
+WantedBy=multi-user.target

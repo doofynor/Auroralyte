@@ -1,0 +1,19 @@
+[Unit]
+Description=Auroralyte audio tap (Loopback to DAC, with level meters)
+After=sound.target
+ConditionPathExists=/etc/auroralyte/tap.env
+ConditionPathExists=/usr/local/bin/auroralyte-alsaloop
+StartLimitIntervalSec=0
+
+[Service]
+User=auroralyte
+SupplementaryGroups=audio
+EnvironmentFile=/etc/auroralyte/tap.env
+Environment=ALSALOOP_LEVELS=127.0.0.1:47820
+ExecStartPre=+/sbin/modprobe snd-aloop
+ExecStart=/usr/local/bin/auroralyte-alsaloop -C hw:Loopback,1,0 -P hw:${TAP_CARD},0 -t 50000
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

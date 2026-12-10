@@ -1,0 +1,127 @@
+--- a/alsaloop/pcmjob.c
++++ b/alsaloop/pcmjob.c
+@@ -671,6 +671,116 @@
+ 	return 0;
+ }
+ 
++
++/*
++ * Auroralyte: level meter tap.
++ * If the environment variable ALSALOOP_LEVELS=host:port is set, about 30 times per second
++ * a UDP datagram "l r pl pr\n" is sent: RMS and peak of the first two channels,
++ * scaled 0..1 over a -50..0 dBFS range. Sending is non-blocking and never delays the audio.
++ */
++#include <sys/socket.h>
++#include <netinet/in.h>
++#include <arpa/inet.h>
++#include <unistd.h>
++#include <stdint.h>
++#include <time.h>
++
++static int lvl_sock = -1, lvl_ready = 0;
++static struct sockaddr_in lvl_addr;
++static double lvl_sum[2], lvl_peak[2];
++static unsigned long lvl_frames;
++static struct timespec lvl_last;
++
++static void lvl_setup(void)
++{
++	const char *env = getenv("ALSALOOP_LEVELS");
++	char host[64];
++	int port;
++
++	lvl_ready = 1;
++	if (!env || sscanf(env, "%63[^:]:%d", host, &port) != 2)
++		return;
++	memset(&lvl_addr, 0, sizeof(lvl_addr));
++	lvl_addr.sin_family = AF_INET;
++	lvl_addr.sin_port = htons(port);
++	if (inet_pton(AF_INET, host, &lvl_addr.sin_addr) != 1)
++		return;
++	lvl_sock = socket(AF_INET, SOCK_DGRAM, 0);
++	clock_gettime(CLOCK_MONOTONIC, &lvl_last);
++}
++
++static double lvl_sample(const unsigned char *p, snd_pcm_format_t fmt)
++{
++	int32_t i;
++	float f;
++
++	switch (fmt) {
++	case SND_PCM_FORMAT_S16_LE:
++		return (int16_t)(p[0] | (p[1] << 8)) / 32768.0;
++	case SND_PCM_FORMAT_S24_3LE:
++		i = (int32_t)((uint32_t)p[0] << 8 | (uint32_t)p[1] << 16 | (uint32_t)p[2] << 24) >> 8;
++		return i / 8388608.0;
++	case SND_PCM_FORMAT_S24_LE:
++		i = (int32_t)((uint32_t)p[0] << 8 | (uint32_t)p[1] << 16 | (uint32_t)p[2] << 24) >> 8;
++		return i / 8388608.0;
++	case SND_PCM_FORMAT_S32_LE:
++		i = (int32_t)((uint32_t)p[0] | (uint32_t)p[1] << 8 | (uint32_t)p[2] << 16 | (uint32_t)p[3] << 24);
++		return i / 2147483648.0;
++	case SND_PCM_FORMAT_FLOAT_LE:
++		memcpy(&f, p, 4);
++		return f;
++	default:
++		return 0.0;
++	}
++}
++
++static double lvl_unit(double x)
++{
++	double v = (20.0 * log10(x < 1e-6 ? 1e-6 : x) + 50.0) / 50.0;
++	return v < 0 ? 0 : (v > 1 ? 1 : v);
++}
++
++static void lvl_feed(struct loopback_handle *h, const char *buf, snd_pcm_sframes_t frames)
++{
++	struct timespec now;
++	unsigned int c, ch = h->channels, bytes;
++	snd_pcm_sframes_t i;
++	double v, a;
++	char msg[96];
++	long ms;
++
++	if (!lvl_ready)
++		lvl_setup();
++	if (lvl_sock < 0 || frames <= 0 || ch == 0)
++		return;
++	bytes = snd_pcm_format_physical_width(h->format) / 8;
++	if (bytes == 0)
++		return;
++	for (i = 0; i < frames; i++) {
++		for (c = 0; c < 2; c++) {
++			v = lvl_sample((const unsigned char *)buf + i * h->frame_size +
++				       (c < ch ? c : 0) * bytes, h->format);
++			lvl_sum[c] += v * v;
++			a = v < 0 ? -v : v;
++			if (a > lvl_peak[c])
++				lvl_peak[c] = a;
++		}
++	}
++	lvl_frames += frames;
++	clock_gettime(CLOCK_MONOTONIC, &now);
++	ms = (now.tv_sec - lvl_last.tv_sec) * 1000 + (now.tv_nsec - lvl_last.tv_nsec) / 1000000;
++	if (ms >= 33 && lvl_frames > 0) {
++		snprintf(msg, sizeof(msg), "%.3f %.3f %.3f %.3f\n",
++			 lvl_unit(sqrt(lvl_sum[0] / lvl_frames)), lvl_unit(sqrt(lvl_sum[1] / lvl_frames)),
++			 lvl_unit(lvl_peak[0]), lvl_unit(lvl_peak[1]));
++		sendto(lvl_sock, msg, strlen(msg), MSG_DONTWAIT,
++		       (struct sockaddr *)&lvl_addr, sizeof(lvl_addr));
++		lvl_sum[0] = lvl_sum[1] = lvl_peak[0] = lvl_peak[1] = 0;
++		lvl_frames = 0;
++		lvl_last = now;
++	}
++}
++
+ static int readit(struct loopback_handle *lhandle)
+ {
+ 	snd_pcm_sframes_t r, res = 0;
+@@ -717,6 +827,7 @@
+ 				return res > 0 ? res : r;
+ 			}
+ 		}
++		lvl_feed(lhandle, lhandle->buf + lhandle->buf_pos * lhandle->frame_size, r);
+ #ifdef FILE_CWRITE
+ 		if (lhandle->loopback->cfile)
+ 			fwrite(lhandle->buf + lhandle->buf_pos * lhandle->frame_size,

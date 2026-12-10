@@ -11,7 +11,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
       - name: Set up qemu for the arm64 chroot
@@ -19,7 +19,14 @@ jobs:
         with:
           platforms: arm64,arm
       - name: Build image with pi-gen
-        run: ./build.sh
+        run: bash ./build.sh
+      - name: Build the over-the-air update bundle
+        run: |
+          VERSION=$(node -p "require('./app/package.json').version")
+          mkdir -p dist
+          tar --exclude=./pi-gen --exclude=./dist --exclude=./.git --exclude=node_modules --transform 's,^\./,auroralyte/,' -czf "dist/auroralyte-update-${VERSION}.tar.gz" .
+          (cd dist && sha256sum "auroralyte-update-${VERSION}.tar.gz" > "auroralyte-update-${VERSION}.tar.gz.sha256")
+          ls -l dist
       - name: Tag name
         id: tag
         run: echo "name=build-$(date +%Y%m%d-%H%M)" >> "$GITHUB_OUTPUT"
@@ -30,7 +37,9 @@ jobs:
           tag_name: ${{ steps.tag.outputs.name }}
           name: Auroralyte ${{ steps.tag.outputs.name }}
           prerelease: true
-          files: pi-gen/deploy/*.img.xz
+          files: |
+            pi-gen/deploy/*.img.xz
+            dist/*
       - name: Also keep as a workflow artifact (downloads as a .zip containing the .img.xz)
         uses: actions/upload-artifact@v4
         with:

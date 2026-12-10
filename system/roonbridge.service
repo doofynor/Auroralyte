@@ -3,12 +3,17 @@ Description=Roon Bridge
 After=network-online.target sound.target
 Wants=network-online.target
 ConditionPathExists=/opt/RoonBridge/start.sh
+StartLimitIntervalSec=0
 
 [Service]
 Type=simple
 Environment=ROON_DATAROOT=/var/roon
 ExecStart=/opt/RoonBridge/start.sh
-Restart=on-failure
-RestartSec=5
+Restart=always
+RestartSec=3
+# a little scheduling priority and no memory swapping for steady audio
+Nice=-10
+LimitRTPRIO=95
+LimitMEMLOCK=infinity
 
 # Not enabled at boot: auroralyte-app starts whichever source is selected.
