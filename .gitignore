@@ -1,3 +1,6 @@
 pi-gen/
 app/node_modules/
 app/.data/
+
+*.img.xz
+Raspberry Pi 5 image/
