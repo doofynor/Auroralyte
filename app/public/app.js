@@ -260,7 +260,6 @@
     clearTimeout(tickTimer); tickTimer = setTimeout(loop, 1000);
     if (kiosk && !preview) api('/api/backlight', 'POST', { value: S.screensaver.dim }).catch(() => {});
     clearInterval(driftTimer);
-    driftTimer = setInterval(() => { $('#saverInner').style.transform = `translate(${Math.round(Math.random() * 60 - 30)}px, ${Math.round(Math.random() * 40 - 20)}px)`; }, 60000);
     if (preview) { previewing = true; clearTimeout(previewTimer); previewTimer = setTimeout(hideSaver, 20000); }
   }
   function hideSaver() {
