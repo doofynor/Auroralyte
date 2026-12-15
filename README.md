@@ -1,4 +1,8 @@
 # Auroralyte
+Download the Raspberry pi image from here:
+
+https://github.com/doofynor/Auroralyte/releases/download/V.052/image_2026-12-15-auroralyte.img.xz
+
 
 A Raspberry Pi 4/5 touchscreen audio endpoint: **Roon Bridge** with a Now Playing display for the **official 7" Pi screen**
 (800×480), selectable level meters, themes, a clock/date screensaver and a DAC selector (USB or I2S).
